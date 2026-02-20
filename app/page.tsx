@@ -9,13 +9,15 @@ type ChatMessage = {
   content: string;
 };
 
+const initialMessages: ChatMessage[] = [
+  {
+    role: "assistant",
+    content: "Hi. I am your Hugging Face assistant. Ask me anything.",
+  },
+];
+
 export default function Home() {
-  const [messages, setMessages] = useState<ChatMessage[]>([
-    {
-      role: "assistant",
-      content: "Hi. I am your Hugging Face assistant. Ask me anything.",
-    },
-  ]);
+  const [messages, setMessages] = useState<ChatMessage[]>(initialMessages);
   const [prompt, setPrompt] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -49,22 +51,38 @@ export default function Home() {
       });
 
       const data = (await response.json()) as { text?: string; error?: string };
-      if (!response.ok || !data.text) {
+      const assistantText = data.text?.trim();
+      if (!response.ok || !assistantText) {
         throw new Error(data.error ?? "Request failed");
       }
 
-      setMessages((current) => [...current, { role: "assistant", content: data.text }]);
+      setMessages((current) => [...current, { role: "assistant", content: assistantText }]);
     } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : "Unknown error");
+      const message = requestError instanceof Error ? requestError.message : "Unknown error";
+      setError(message);
+      setMessages((current) => [
+        ...current,
+        {
+          role: "assistant",
+          content: `Error: ${message}. Check HF_SPACE_URL (or HF_API_KEY and HF_MODEL) in your .env.local.`,
+        },
+      ]);
     } finally {
       setIsLoading(false);
     }
   }
 
+  function resetChat() {
+    setMessages(initialMessages);
+    setPrompt("");
+    setError(null);
+    setIsLoading(false);
+  }
+
   return (
     <main className="chat-shell">
       <aside className="chat-sidebar">
-        <button className="new-chat-btn" type="button">
+        <button className="new-chat-btn" onClick={resetChat} type="button">
           + New chat
         </button>
         <p className="sidebar-caption">Hugging Face model</p>

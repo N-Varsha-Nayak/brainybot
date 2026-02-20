@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BrainyBot
 
-## Getting Started
+ChatGPT-style app built with Next.js (frontend + backend), connected to a Hugging Face model.
 
-First, run the development server:
+## 1) Hugging Face setup
 
+1. Create an account at `https://huggingface.co`.
+2. (Optional) Create an access token at `Settings -> Access Tokens`.
+3. Select a model, for example: `Qwen/Qwen2.5-1.5B-Instruct`.
+4. Create a Hugging Face Space and deploy your model there (recommended mode for this app).
+
+## 2) Local setup
+
+1. Install dependencies:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Create `.env.local` from `.env.example` and set your Space URL:
+```env
+HF_SPACE_URL=https://nvarshanayak-brainybot.hf.space
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Optional fallback mode (only if you enabled HF Inference Providers):
+```env
+HF_API_KEY=hf_your_real_key
+HF_MODEL=Qwen/Qwen2.5-1.5B-Instruct
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+3. Run locally:
+```bash
+npm run dev
+```
 
-## Learn More
+Open `http://localhost:3000`.
 
-To learn more about Next.js, take a look at the following resources:
+## 3) Deploy to Vercel
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Push this repo to GitHub.
+2. Import the repo in Vercel: `https://vercel.com/new`.
+3. Add environment variables in Vercel project settings:
+- `HF_SPACE_URL` (recommended)
+- `HF_API_KEY` and `HF_MODEL` (optional fallback router mode)
+4. Deploy.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Important files
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `app/page.tsx`: ChatGPT-style frontend
+- `app/api/chat/route.ts`: backend API route that calls Hugging Face
+- `.env.example`: required environment variables
