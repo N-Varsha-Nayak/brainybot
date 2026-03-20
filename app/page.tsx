@@ -12,7 +12,7 @@ type ChatMessage = {
 const initialMessages: ChatMessage[] = [
   {
     role: "assistant",
-    content: "Hi. I am your Hugging Face assistant. Ask me anything.",
+    content: "Hi. I am your BrainyBot. Ask me anything.",
   },
 ];
 
@@ -85,7 +85,6 @@ export default function Home() {
         <button className="new-chat-btn" onClick={resetChat} type="button">
           + New chat
         </button>
-        <p className="sidebar-caption">Hugging Face model</p>
       </aside>
 
       <section className="chat-main">
